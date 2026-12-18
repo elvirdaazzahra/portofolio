@@ -1,1 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elvirda Azzahra – Portofolio</title>
+  <meta name="description" content="Portofolio Elvirda Azzahra, pelajar web development dari Yogyakarta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6eff4;
+      --ink: #2b1f2e;
+      --muted: #6f6075;
+      --line: #dccbd8;
+      --accent: #b0305f;
+      --accent-soft: #ecd5e0;
+      --sage: #bcd8c8;
+      --sun: #f6d98a;
+      --card: #fffafd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1b1320;
+        --ink: #f4eaf3;
+        --muted: #ab9bb1;
+        --line: #3b2d41;
+        --accent: #ff8fb4;
+        --accent-soft: #3d2639;
+        --sage: #2f4a3c;
+        --sun: #5a4a1f;
+        --card: #251a2b;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: .55;
+    }
+    body::before { width: 380px; height: 380px; background: var(--accent-soft); top: -80px; right: -100px; }
+    body::after { width: 320px; height: 320px; background: var(--sage); bottom: -80px; left: -90px; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 
+    /* Navigasi */
+    nav { padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    nav .logo { text-decoration: none; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.2rem; }
+    nav .logo b { color: var(--accent); }
+    nav div a { text-decoration: none; color: var(--muted); margin-left: 20px; }
+    nav div a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding: 48px 0 88px; }
+    .hero h1 {
+      font-family: "Bricolage Grotesque", "Arial Black", sans-serif;
+      font-weight: 800; font-size: clamp(3rem, 9vw, 6.2rem);
+      line-height: .95; letter-spacing: -0.04em; margin: 0 0 28px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p { max-width: 30em; font-size: 1.2rem; color: var(--muted); margin: 0 0 32px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 999px;
+      background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 500;
+      border: 2px solid var(--accent); transition: transform .2s;
+    }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn:hover { transform: translateY(-3px); }
+
+    /* Foto */
+    .photo-wrap { position: relative; width: min(100%, 360px); margin: 0 auto; }
+    .photo-wrap::before {
+      content: ""; position: absolute; inset: 0; transform: translate(16px, 16px);
+      border-radius: 999px 999px 28px 28px; background: var(--accent);
+    }
+    .photo {
+      position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 28px 28px; overflow: hidden;
+      background: var(--accent-soft); border: 3px solid var(--ink);
+      display: grid; place-items: center;
+      font-family: "Bricolage Grotesque", sans-serif; font-size: 7rem; font-weight: 800; color: var(--accent);
+    }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sticker {
+      position: absolute; padding: 8px 16px; border-radius: 999px; font-weight: 500; font-size: .95rem;
+      border: 2px solid var(--ink); color: var(--ink); z-index: 2;
+    }
+    .sticker.a { background: var(--sun); top: 14%; left: -26px; transform: rotate(-8deg); }
+    .sticker.b { background: var(--sage); bottom: 10%; right: -22px; transform: rotate(6deg); }
+    @media (prefers-reduced-motion: no-preference) {
+      .sticker.a { animation: float 5s ease-in-out infinite; }
+      .sticker.b { animation: float 6s ease-in-out -2s infinite; }
+    }
+    @keyframes float { 50% { translate: 0 -8px; } }
+
+    /* Bagian */
+    section { border-top: 1px solid var(--line); padding: 56px 0; display: grid; grid-template-columns: 200px 1fr; gap: 24px 40px; }
+    section > h2 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.7rem; margin: 0; letter-spacing: -0.02em; }
+    section p { margin: 0 0 1em; max-width: 38em; }
+
+    /* Statistik singkat */
+    .facts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .facts span { background: var(--card); border: 1px solid var(--line); padding: 8px 16px; border-radius: 14px; }
+
+    /* Keahlian */
+    .skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .skills li {
+      background: var(--accent-soft); padding: 8px 18px; border-radius: 999px; font-weight: 500;
+      transition: transform .2s, background .2s;
+    }
+    .skills li:hover { transform: translateY(-3px) rotate(-2deg); background: var(--accent); color: var(--bg); }
+
+    /* Proyek */
+    .projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .projects a {
+      display: block; height: 100%; padding: 24px; text-decoration: none;
+      background: var(--card); border: 2px solid var(--ink); border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--accent); transition: transform .2s, box-shadow .2s;
+    }
+    .projects a:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--accent); }
+    .projects strong { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
+    .projects span { color: var(--muted); font-size: .98rem; }
+
+    /* Kontak */
+    .contact .links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact .links a {
+      text-decoration: none; padding: 10px 22px; border-radius: 999px;
+      background: var(--card); border: 2px solid var(--ink); font-weight: 500; transition: all .2s;
+    }
+    .contact .links a:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: .95rem; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 24px; }
+      .photo-wrap { order: -1; width: min(80%, 300px); }
+      section { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#atas">elvirda<b>.</b></a>
+      <div>
+        <a href="#tentang">Tentang</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="atas">
+      <div>
+        <h1>Hai, saya<br><span>Elvirda</span></h1>
+        <p>Pelajar web development dari Yogyakarta. Saya membuat halaman web yang rapi, mudah dipakai, dan terus saya perbaiki sambil belajar.</p>
+        <div class="btns">
+          <a class="btn" href="#proyek">Lihat proyek saya</a>
+          <a class="btn ghost" href="#kontak">Hubungi saya</a>
+        </div>
+      </div>
+
+      <div class="photo-wrap">
+        <div class="photo">
+          E
+          <!-- Upload fotomu ke repositori dengan nama foto.jpg -->
+          <img src="foto.jpg" alt="Foto Elvirda Azzahra" onerror="this.remove()">
+        </div>
+        <span class="sticker a">Yogyakarta</span>
+        <span class="sticker b">Web Developer</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="tentang">
+        <h2>Tentang saya</h2>
+        <div>
+          <p>Halo, saya Elvirda Azzahra. Saat ini saya belajar HTML, CSS, JavaScript, dan PHP. Saya suka mengubah ide sederhana menjadi halaman web yang bisa dicoba orang lain.</p>
+          <p>Di luar kode, saya suka musik dan mencari tempat nongkrong baru di Yogyakarta. <!-- Ganti dengan ceritamu --></p>
+          <div class="facts">
+            <span>📍 Yogyakarta</span>
+            <span>🎓 Pelajar</span>
+            <span>💻 Belajar web</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="keahlian">
+        <h2>Keahlian</h2>
+        <ul class="skills">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>PHP</li>
+          <li>MySQL</li>
+          <li>Git &amp; GitHub</li>
+          <li>XAMPP</li>
+        </ul>
+      </section>
+
+      <section id="proyek">
+        <h2>Proyek</h2>
+        <ul class="projects">
+          <li>
+            <a href="https://github.com/elvirdaazzahra/elvirdabellingham">
+              <strong>elvirdabellingham</strong>
+              <span>Tampilan web dengan CSS</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/elvirdaazzahra/tiket">
+              <strong>tiket</strong>
+              <span>Aplikasi pemesanan tiket</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/elvirdaazzahra">
+              <strong>Perpustakaan</strong>
+              <span>Aplikasi PHP + MySQL (XAMPP)</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="kontak" class="contact">
+        <h2>Kontak</h2>
+        <div>
+          <p>Ada pertanyaan atau ajakan kerja sama? Hubungi saya lewat:</p>
+          <div class="links">
+            <a href="mailto:emailkamu@gmail.com">Email</a>
+            <a href="https://instagram.com/usernamekamu">Instagram</a>
+            <a href="https://github.com/elvirdaazzahra">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Elvirda Azzahra. Dibuat dengan HTML dan CSS.</footer>
+  </div>
+</body>
+</html>
